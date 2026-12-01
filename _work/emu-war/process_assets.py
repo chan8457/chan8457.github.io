@@ -35,6 +35,25 @@ def key_black(im):
     alpha=np.clip((lum-0.06)/0.6,0,1)
     rgb=np.clip(a/np.maximum(alpha[...,None],1e-3),0,1)  # 미리 곱해진 색 복원
     return rgb,alpha
+def drop_small_blobs(a2,ratio=0.15,ds=4):
+    # 연결 요소(4방향) 라벨링: 축소 마스크에서 BFS, 가장 큰 덩어리의 ratio 미만 조각 제거
+    from collections import deque
+    H,W=a2.shape; h,w=(H+ds-1)//ds,(W+ds-1)//ds
+    pad=np.zeros((h*ds,w*ds),bool); pad[:H,:W]=a2>0.3
+    m=pad.reshape(h,ds,w,ds).any((1,3))
+    lab=np.zeros((h,w),np.int32); sizes=[0]; k=0
+    for y0,x0 in zip(*np.nonzero(m)):
+        if lab[y0,x0]: continue
+        k+=1; lab[y0,x0]=k; q=deque([(y0,x0)]); c=0
+        while q:
+            y,x=q.popleft(); c+=1
+            for yy,xx in ((y+1,x),(y-1,x),(y,x+1),(y,x-1)):
+                if 0<=yy<h and 0<=xx<w and m[yy,xx] and not lab[yy,xx]: lab[yy,xx]=k; q.append((yy,xx))
+        sizes.append(c)
+    if k<=1: return a2
+    big=max(sizes); keep=np.array([s>=ratio*big for s in sizes]); keep[0]=False
+    full=np.repeat(np.repeat(keep[lab],ds,0),ds,1)[:H,:W]
+    return a2*full
 def split(alpha,n):
     if n==1:
         cols=np.where((alpha>0.3).sum(0)>2)[0]; return [(cols.min(),cols.max()+1)]
@@ -77,6 +96,7 @@ for fn,names in SHEETS.items():
             big=max(runs,key=lambda r:r[1]-r[0])
             for r in runs:
                 if r is not big and (r[1]-r[0])<0.25*(big[1]-big[0]): a2[:,r[0]:r[1]]=0
+        if fn.startswith('S01'): a2=drop_small_blobs(a2)   # 달리기 시트의 옆 프레임 발가락 조각 제거
         out=np.dstack([rgb[t:b,x0p:x1p],a2])
         # 같은 시트 안 다른 그림 조각 제거: 이 칸 밖은 이미 잘렸음
         Image.fromarray((out*255).astype(np.uint8),'RGBA').save(OUT/f'{nm}.png')

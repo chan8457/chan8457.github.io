@@ -72,13 +72,13 @@ sc(5.5,{bg:{src:'assets/B1.png',from:[0.5,0.6,1.0],to:[0.5,0.62,1.1]},shake:{at:
   {src:'sprites/fence_broken.png',h:300,x:540,y:1510,z:1400,op:[[3.85,0],[3.9,1]]},
   ...flock(22,{y0:1250,y1:1700,h0:180,h1:400,t0:1.6,spread:2.4,speed:600},2),
   {src:'sprites/farmer_angry.png',h:520,x:[[0,1350],[0.6,860,'out']],y:1900,z:3000,rot:t=>t>3.9?Math.sin(t*18)*5:0}],
- narr:{y:270,lines:['After WWI, veterans','farmed this land.','Then, in a drought,','up to <b>20,000</b> emus moved in.','They damaged the wheat','and knocked down fences.'],at:[0.2,0.5,1.4,1.8,3.4,3.8]},
+ narr:{y:270,lines:['After WWI, veterans','farmed this land.','Then a drought brought','up to <b>20,000</b> emus.','They wrecked crops and fences.'],at:[0.2,0.5,1.4,1.8,4.3]},
  sfx:[{t:'CRASH!',at:3.9,x:420,y:1180,rot:-8}]});
 // 03 장관실
 sc(5,{bg:{src:'assets/B2.png',from:[0.5,0.6,1.0],to:[0.55,0.62,1.08]},
  items:[{src:'sprites/pearce_desk.png',h:620,x:330,y:1720,z:100,sy:[[2.6,1],[2.7,1.06,'out'],[3.0,1]]},
   {src:'sprites/farmers_plead.png',h:600,x:[[0,1400],[0.8,800,'out']],y:1880,z:200,rot:bob(1.5,0.8)}],
- narr:{y:270,lines:['The farmers, many of them','ex-soldiers, asked the','Minister for Defence','for machine guns.'],at:[0.3,0.7,1.1,1.5]},
+ narr:{y:270,lines:['The farmers, many of them','ex-soldiers, asked the','Minister for Defence for help.'],at:[0.3,0.7,1.1]},
  bubbles:[{t:'Send machine guns!',at:2.5,x:470,y:1080,tail:[760,1290]}]});
 // 04 병력
 sc(5,{bg:{src:'assets/B3.png',from:[0.5,0.62,1.1],to:[0.5,0.64,1.16]},
@@ -110,7 +110,7 @@ sc(4.5,{bg:{src:'assets/B4.png',from:[0.5,0.62,1.18],to:[0.5,0.62,1.22]},shake:{
   {src:'sprites/fx_steam.png',h:300,x:560,y:1560,z:2100,op:[[1.8,0],[1.9,.95],[4.3,0]],sc:[[1.8,.5],[3,1.2]],yy:[[1.8,0],[4.3,-120]]}],
  bubbles:[{t:'Fire!',at:0.0,out:0.9,x:120,y:1350,tail:[380,1620],big:1}],
  narr:{y:300,lines:['Then the gun jammed.'],at:[1.7],pop:[1]},
- sfx:[{t:'RAT-TAT!',at:0.6,x:160,y:880,rot:-5,size:120,out:1.6},{t:'CLUNK!',at:1.7,x:560,y:1280,rot:7}]});
+ sfx:[{t:'RAT-TAT!',at:0.6,x:60,y:1460,rot:-5,size:110,out:1.6},{t:'CLUNK!',at:1.7,x:560,y:1280,rot:7}]});
 // 08 트럭
 sc(5.5,{tile:{src:'assets/B5.png',speed:900},
  items:[{frames:['sprites/truck1.png','sprites/truck2.png'],fps:4,h:560,x:[[0,1500],[1.0,600,'out'],[5.5,560]],y:t=>1640-Math.abs(Math.sin(t*7))*40,z:1000,rot:t=>Math.sin(t*9)*4},
@@ -132,12 +132,14 @@ sc(5.5,{bg:{src:'assets/B3.png',from:[0.5,0.62,1.12],to:[0.5,0.6,1.0]},
 // 11 재투입
 sc(5.5,{bg:{src:'assets/B1.png',from:[0.5,0.6,1.08],to:[0.5,0.6,1.0]},
  items:[{src:'sprites/farmer_angry.png',h:520,x:260,y:1880,z:2000,rot:t=>Math.sin(t*12)*4},
-  {src:'sprites/gun_walk.png',h:440,x:[[1.8,1400],[3.2,820,'out']],y:1760,z:1500,flip:1}],
+  {src:'sprites/gun_walk.png',h:440,x:[[1.8,1400],[3.2,820,'out']],y:1760,z:1500,flip:1},
+  ...Array.from({length:10},(_,i)=>{const x=90+(i%5)*200+(i>4?100:0),y=1380+(i>4?120:0);const sp=['sprites/emu_curious.png','sprites/emu_smug.png','sprites/emu_peck.png'][i%3];
+   return {src:sp,h:i>4?260:200,x,z:Math.round(y),flip:i%2,y:t=>y+(t<3.6+i*.06?500:Math.max(0,1-(t-3.6-i*.06)*5)*300)}})],
  narr:{y:270,lines:['But the farmers','wanted them back.'],at:[0.3,0.6]},
- titles:[{t:'Nov. 13: back in the field.',kick:1,at:1.8,y:560},{t:'Dec. 10: the operation ended.',kick:1,at:3.4,y:640}]});
+ titles:[{t:'Nov. 13: back in the field.',kick:1,at:1.8,y:540,ks:50},{t:'Dec. 10: the operation ended.',kick:1,at:3.4,y:640,ks:50}]});
 // 12 엔딩
 sc(5,{bg:{src:'assets/B6.png',from:[0.5,0.6,1.1],to:[0.5,0.58,1.04]},fadeEnd:0.5,
- items:[{src:'sprites/emu_smug.png',h:880,x:540,y:[[0,2300],[0.8,1840,'back']],z:1000,sy:t=>1+0.02*Math.sin(t*3)}],
+ items:[{src:'sprites/emu_medal.png',h:880,x:540,y:[[0,2300],[0.8,1840,'back']],z:1000,sy:t=>1+0.02*Math.sin(t*3)}],
  narr:{y:260,lines:['Today, Australia has','hundreds of thousands','of wild emus.'],at:[0.4,0.8,1.2]},
  handle:{at:2.4,y:640}});
 
@@ -153,7 +155,7 @@ S.forEach((s,si)=>{
  s.items=s.itemEls;
  const layer=el('div'); layer.style.cssText='position:absolute;inset:0;z-index:5000'; root.appendChild(layer); s.layer=layer;
  s.txt=[];
- (s.titles||[]).forEach(o=>{const e=el('div','title', o.kick?`<span class="kick">${o.t}</span>`:o.t); e.style.top=o.y+'px'; if(!o.kick){e.style.fontSize=(o.size||80)+'px'; e.style.lineHeight=1.05;} layer.appendChild(e); s.txt.push({e,at:o.at,pop:o.pop,out:o.out});});
+ (s.titles||[]).forEach(o=>{const e=el('div','title', o.kick?`<span class="kick"${o.ks?` style="font-size:${o.ks}px"`:''}>${o.t}</span>`:o.t); e.style.top=o.y+'px'; if(!o.kick){e.style.fontSize=(o.size||80)+'px'; e.style.lineHeight=1.05;} layer.appendChild(e); s.txt.push({e,at:o.at,pop:o.pop,out:o.out});});
  if(s.narr){const b=el('div','narr'); b.style.top=s.narr.y+'px'; s.txt.push({e:b,at:s.narr.at[0]-0.05,box:1}); s.narr.lines.forEach((l,i)=>{const ln=el('span','ln',l); b.appendChild(ln); s.txt.push({e:ln,at:s.narr.at[i],pop:s.narr.pop&&s.narr.pop[i]});}); layer.appendChild(b); s.narrEl=b;}
  if(s.quote){const q=el('div','narr'); q.style.top=s.quote.y+'px'; q.style.fontSize='62px'; s.txt.push({e:q,at:s.quote.at-0.05,box:1}); s.quote.lines.forEach((l,i)=>{const ln=el('span','ln',l); q.appendChild(ln); s.txt.push({e:ln,at:s.quote.at+i*s.quote.step});}); layer.appendChild(q);}
  (s.bubbles||[]).forEach(o=>{const b=el('div','bub',o.t); b.style.left=o.x+'px'; b.style.top=o.y+'px'; if(o.big)b.style.fontSize='96px'; layer.appendChild(b); s.txt.push({e:b,at:o.at,out:o.out,pop:1,bub:o});});
