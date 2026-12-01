@@ -20,7 +20,7 @@ html,body{margin:0;background:#000}
  font-size:56px;line-height:1.16;transform-origin:0 0}
 .narr .ln{display:block;white-space:nowrap;will-change:transform,opacity}
 .narr b{color:var(--red);font-weight:normal}
-.kick{display:inline-block;font-family:ELITE;font-size:40px;letter-spacing:2px;color:var(--cream);background:var(--ink);padding:6px 16px 4px;margin-bottom:12px}
+.kick{-webkit-text-stroke:0;text-shadow:none;display:inline-block;font-family:ELITE;font-size:40px;letter-spacing:2px;color:var(--cream);background:var(--ink);padding:6px 16px 4px;margin-bottom:12px}
 .bub{position:absolute;background:#fffdf6;border:5px solid var(--ink);border-radius:46px;padding:20px 34px;
  font-family:COMIC;font-weight:700;font-size:58px;color:var(--ink);white-space:nowrap;transform-origin:50% 100%}
 .bub svg{position:absolute;overflow:visible}
@@ -127,7 +127,7 @@ sc(5.5,{bg:{src:'assets/B7.png',from:[0.5,0.55,1.05],to:[0.5,0.58,1.12]},
 // 10 철수
 sc(5.5,{bg:{src:'assets/B3.png',from:[0.5,0.62,1.12],to:[0.5,0.6,1.0]},
  items:[{src:'sprites/gun_walk.png',h:480,x:760,y:t=>1660-t*35,z:1000,sc:t=>1-t*0.06,rot:bob(2,0.6)},
-  {src:'sprites/mer_sigh.png',h:620,x:[[0,-200],[0.6,280,'out']],y:1920,z:2000,sy:bob(0.012,2.4)}],
+  {src:'sprites/mer_sigh.png',h:620,x:[[0,-200],[0.6,280,'out']],y:1920,z:2000,sy:t=>1+bob(0.012,2.4)(t)}],
  narr:{y:270,lines:['The team was soon pulled out.','Meredith later said the birds','could face machine guns','“with the invulnerability','of tanks.”'],at:[0.3,1.6,2.0,2.8,3.1]}});
 // 11 재투입
 sc(5.5,{bg:{src:'assets/B1.png',from:[0.5,0.6,1.08],to:[0.5,0.6,1.0]},
@@ -153,7 +153,7 @@ S.forEach((s,si)=>{
  s.items=s.itemEls;
  const layer=el('div'); layer.style.cssText='position:absolute;inset:0;z-index:5000'; root.appendChild(layer); s.layer=layer;
  s.txt=[];
- (s.titles||[]).forEach(o=>{const e=el('div','title', o.kick?`<span class="kick">${o.t}</span>`:o.t); e.style.top=o.y+'px'; if(!o.kick){e.style.fontSize=(o.size||80)+'px'; e.style.lineHeight=1.05;} if(o.red){e.style.color='#ffe9b8';} layer.appendChild(e); s.txt.push({e,at:o.at,pop:o.pop,out:o.out});});
+ (s.titles||[]).forEach(o=>{const e=el('div','title', o.kick?`<span class="kick">${o.t}</span>`:o.t); e.style.top=o.y+'px'; if(!o.kick){e.style.fontSize=(o.size||80)+'px'; e.style.lineHeight=1.05;} layer.appendChild(e); s.txt.push({e,at:o.at,pop:o.pop,out:o.out});});
  if(s.narr){const b=el('div','narr'); b.style.top=s.narr.y+'px'; s.txt.push({e:b,at:s.narr.at[0]-0.05,box:1}); s.narr.lines.forEach((l,i)=>{const ln=el('span','ln',l); b.appendChild(ln); s.txt.push({e:ln,at:s.narr.at[i],pop:s.narr.pop&&s.narr.pop[i]});}); layer.appendChild(b); s.narrEl=b;}
  if(s.quote){const q=el('div','narr'); q.style.top=s.quote.y+'px'; q.style.fontSize='62px'; s.txt.push({e:q,at:s.quote.at-0.05,box:1}); s.quote.lines.forEach((l,i)=>{const ln=el('span','ln',l); q.appendChild(ln); s.txt.push({e:ln,at:s.quote.at+i*s.quote.step});}); layer.appendChild(q);}
  (s.bubbles||[]).forEach(o=>{const b=el('div','bub',o.t); b.style.left=o.x+'px'; b.style.top=o.y+'px'; if(o.big)b.style.fontSize='96px'; layer.appendChild(b); s.txt.push({e:b,at:o.at,out:o.out,pop:1,bub:o});});

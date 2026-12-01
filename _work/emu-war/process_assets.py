@@ -67,7 +67,17 @@ for fn,names in SHEETS.items():
         shared=fn.startswith(('S01','S05'))   # 달리기·트럭 프레임은 세로 범위 공통(프레임 간 크기 고정)
         t,b=((top,bot) if shared else (r2.min(),r2.max()+1))
         pad=6; x0p=max(0,x0-pad); x1p=min(alpha.shape[1],x1+pad); t=max(0,t-pad); b=min(alpha.shape[0],b+pad)
-        out=np.dstack([rgb[t:b,x0p:x1p],alpha[t:b,x0p:x1p]])
+        a2=alpha[t:b,x0p:x1p].copy()
+        occ=(a2>0.3).sum(0)>0; runs=[];st=None
+        for x,v in enumerate(occ):
+            if v and st is None: st=x
+            if not v and st is not None: runs.append([st,x]); st=None
+        if st is not None: runs.append([st,len(occ)])
+        if len(runs)>1:   # 옆 그림 조각(가장자리 작은 덩어리) 제거: 가장 넓은 덩어리만 남김
+            big=max(runs,key=lambda r:r[1]-r[0])
+            for r in runs:
+                if r is not big and (r[1]-r[0])<0.25*(big[1]-big[0]): a2[:,r[0]:r[1]]=0
+        out=np.dstack([rgb[t:b,x0p:x1p],a2])
         # 같은 시트 안 다른 그림 조각 제거: 이 칸 밖은 이미 잘렸음
         Image.fromarray((out*255).astype(np.uint8),'RGBA').save(OUT/f'{nm}.png')
         print(f'{nm}: {x1p-x0p}x{b-t}')
