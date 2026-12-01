@@ -31,17 +31,17 @@
 | # | 길이 | 그림 | 화면 글(영어) | 한국어 뜻 | 움직임·소리 |
 |---|---|---|---|---|---|
 | 01 | 4.5 | B3 + 에뮤 떼 질주 + 병사 | (kicker) Western Australia, 1932 / Australia sent the army after emus. / **The emus won.** / (The "army" was three men.) | 호주가 에뮤를 잡으려 군대를 보냈다. 에뮤가 이겼다. (그 '군대'는 3명이었다.) | 제목 0초, "won" 1.6초 쾅, 괄호 2.8초 |
-| 02 | 5.5 | B1 밀밭 + 울타리 + 에뮤 쏟아짐 + 화난 농부 | After WWI, veterans farmed this land. / Then, in a drought, / up to 20,000 emus moved in. / They damaged the wheat / and knocked down fences. | 1차대전 뒤 참전 군인들이 이 땅을 일궜다. 가뭄이 들자 에뮤가 최대 2만 마리 몰려왔다. 밀을 망치고 울타리를 쓰러뜨렸다. | CRASH |
-| 03 | 5 | B2 장관실 + 피어스 + 농민 3명 | The farmers, many of them ex-soldiers, / asked the Minister for Defence / for machine guns. / 말풍선 "Send machine guns!" | 농민들(상당수가 참전 군인)은 국방장관에게 기관총을 요청했다. | 장관 깜짝 |
+| 02 | 5.5 | B1 밀밭 + 울타리 + 에뮤 쏟아짐 + 화난 농부 | After WWI, veterans farmed this land. / Then a drought brought / up to 20,000 emus. / They damaged the wheat. (CRASH! 울타리) | 1차대전 뒤 참전 군인들이 이 땅을 일궜다. 가뭄이 들자 에뮤가 최대 2만 마리 몰려왔다. 밀을 망치고 울타리를 쓰러뜨렸다. | CRASH |
+| 03 | 5 | B2 장관실 + 피어스 + 농민 3명 | The farmers, many of them ex-soldiers, / asked the Minister for Defence for help. / 말풍선 "Send machine guns!" | 농민들(상당수가 참전 군인)은 국방장관에게 기관총을 요청했다. | 장관 깜짝 |
 | 04 | 5 | B3 + 메러디스 경례 + 병사 2 | Major Meredith led a three-man team. / **2** Lewis machine guns / **10,000** rounds | 메러디스 소령이 3인 팀을 이끌었다. 루이스 기관총 2정, 탄약 1만 발. | 숫자 쾅쾅 |
 | 05 | 6 | B3 + 조준 + 흩어지는 에뮤 | (kicker) Nov. 2, 1932 / At first, the emus were out of range. / When farmers tried to herd them closer, / they scattered in small groups. / 말풍선 "They're splitting up?!" | 처음엔 사거리 밖. 농민들이 가까이 몰자 작은 무리로 흩어졌다. | RAT-TAT, 먼지 펑(깃털 없음) |
 | 06 | 5.5 | B4 저수지 + 매복 병사 + 멀리 큰 무리 | (kicker) Nov. 4 / They waited in ambush by a dam. / About 1,000 emus came into view. | 저수지 옆에 매복했다. 에뮤 약 1,000마리가 눈에 들어왔다. | 긴장 드론·심장 박동 |
-| 07 | 4.5 | 같은 B4 + 총 걸림 + 김 | 말풍선 "Fire!" / Then the gun jammed. | 그때 총이 걸렸다. | RAT-TAT → CLUNK |
+| 07 | 4.5 | B4 저수지 + 총 걸림 (에뮤 떼는 6장면 이동을 같은 방향·속도로 이어감, RAT-TAT!은 총 옆) | 말풍선 "Fire!" / Then the gun jammed. | 그때 총이 걸렸다. | RAT-TAT → CLUNK |
 | 08 | 5.5 | B5 흙길 스크롤 + 트럭 + 앞선 에뮤 | So they mounted a gun on a truck. / The truck couldn't keep up, / and the ride was too rough to aim. | 트럭에 총을 달았다. 트럭은 따라잡지 못했고, 너무 흔들려 조준도 못 했다. | BOING, BUMP |
 | 09 | 5.5 | B7 의회 + 메달 단 에뮤 등장 | (kicker) Nov. 8, Parliament / An MP asked if the soldiers would get medals. / Another replied: / "The emus have won every round so far." | 한 의원이 병사들이 메달을 받느냐고 물었다. 다른 의원이 답했다. "지금까지는 에뮤가 매 라운드 이겼소." | 한 박자 쉬고 메달 에뮤 팝, TA-DA |
 | 10 | 5.5 | B3 + 철수하는 병사 + 한숨 메러디스 | The team was soon pulled out. / Meredith later said the birds could face machine guns / "with the invulnerability of tanks." | 팀은 곧 철수했다. 메러디스는 나중에 이 새들이 "탱크처럼 끄떡없이" 기관총에 맞설 수 있다고 했다. | 슬픈 트롬본 |
-| 11 | 5.5 | B1 + 농민 + 돌아오는 병사 | But the farmers wanted them back. / (kicker) Nov. 13: back in the field. / (kicker) Dec. 10: the operation ended. | 하지만 농민들은 그들을 다시 원했다. 11/13 다시 출동. 12/10 작전 종료. | 행진곡 다시 |
-| 12 | 5 | B6 노을 + 의기양양한 에뮤 | Today, Australia has hundreds of thousands of wild emus. / Like & follow @hearsaycomics | 오늘날 호주에는 야생 에뮤가 수십만 마리 있다. | 팡파르, 페이드 |
+| 11 | 5.5 | B1 + 농민 + 돌아오는 병사 + 에뮤 10마리 다시 고개 쑥(3.6초~) | But the farmers wanted them back. / (kicker) Nov. 13: back in the field. / (kicker) Dec. 10: the operation ended. | 하지만 농민들은 그들을 다시 원했다. 11/13 다시 출동. 12/10 작전 종료. | 행진곡 다시 |
+| 12 | 5 | B6 노을 + 메달 단 에뮤(9장면 의회 농담 콜백) | Today, Australia has hundreds of thousands of wild emus. / Like & follow @hearsaycomics | 오늘날 호주에는 야생 에뮤가 수십만 마리 있다. | 팡파르, 페이드 |
 
 - 캡션(초안): `Australia vs. emus, 1932. Guess who won. 🪶` / `In 1932, a three-man army team with two machine guns was sent to stop thousands of emus wrecking wheat farms in Western Australia. It didn't go to plan.` / `Like & follow for more true stories you won't believe.` / `Based on true events. Dialogue is dramatized.` / #emuwar #weirdhistory #truestory #australia #historycomics
 - 출처 추가: Sydney Morning Herald 1932-11-09 의회 문답(Trove), Sunday Herald 1953-07-05 메러디스 회고

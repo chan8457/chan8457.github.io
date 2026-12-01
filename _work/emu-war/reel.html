@@ -72,7 +72,7 @@ sc(5.5,{bg:{src:'assets/B1.png',from:[0.5,0.6,1.0],to:[0.5,0.62,1.1]},shake:{at:
   {src:'sprites/fence_broken.png',h:300,x:540,y:1510,z:1400,op:[[3.85,0],[3.9,1]]},
   ...flock(22,{y0:1250,y1:1700,h0:180,h1:400,t0:1.6,spread:2.4,speed:600},2),
   {src:'sprites/farmer_angry.png',h:520,x:[[0,1350],[0.6,860,'out']],y:1900,z:3000,rot:t=>t>3.9?Math.sin(t*18)*5:0}],
- narr:{y:270,lines:['After WWI, veterans','farmed this land.','Then a drought brought','up to <b>20,000</b> emus.','They wrecked crops and fences.'],at:[0.2,0.5,1.4,1.8,4.3]},
+ narr:{y:270,lines:['After WWI, veterans','farmed this land.','Then a drought brought','up to <b>20,000</b> emus.','They damaged the wheat.'],at:[0.2,0.5,1.4,1.8,3.2]},
  sfx:[{t:'CRASH!',at:3.9,x:420,y:1180,rot:-8}]});
 // 03 장관실
 sc(5,{bg:{src:'assets/B2.png',from:[0.5,0.6,1.0],to:[0.55,0.62,1.08]},
@@ -104,7 +104,7 @@ sc(5.5,{bg:{src:'assets/B4.png',from:[0.5,0.55,1.05],to:[0.5,0.62,1.18]},
  narr:{y:350,lines:['They waited in ambush','by a dam.','About <b>1,000</b> emus','came into view.'],at:[0.3,0.6,1.8,2.1]}});
 // 07 총 걸림
 sc(4.5,{bg:{src:'assets/B4.png',from:[0.5,0.62,1.18],to:[0.5,0.62,1.22]},shake:{at:0.6,amp:12,dur:0.9},
- items:[...flock(14,{y0:1000,y1:1100,h0:80,h1:130,t0:2.2,spread:0.6,speed:380,dir:1,x0:120},4),
+ items:[...flock(18,{y0:1000,y1:1080,h0:70,h1:110,t0:0,spread:0.1,speed:55,dir:1,x0:-120},3).map((e,i)=>Object.assign(e,{x:(t=>(-120+(i%6)*90+Math.floor(i/6)*45)+(t+5.5)*45), fps:6})),
   {src:'sprites/gun_aim.png',h:300,x:620,y:1820,z:2000,op:[[1.65,1],[1.7,0]],rot:t=>t>0.6&&t<1.6?Math.sin(t*80):0},
   {src:'sprites/gun_jam.png',h:420,x:600,y:1840,z:2000,op:[[1.65,0],[1.7,1]]},
   {src:'sprites/fx_steam.png',h:300,x:560,y:1560,z:2100,op:[[1.8,0],[1.9,.95],[4.3,0]],sc:[[1.8,.5],[3,1.2]],yy:[[1.8,0],[4.3,-120]]}],
