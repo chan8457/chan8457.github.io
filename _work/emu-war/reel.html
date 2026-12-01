@@ -76,10 +76,10 @@ sc(5.5,{bg:{src:'assets/B1.png',from:[0.5,0.6,1.0],to:[0.5,0.62,1.1]},shake:{at:
  sfx:[{t:'CRASH!',at:3.9,x:420,y:1180,rot:-8}]});
 // 03 장관실
 sc(5,{bg:{src:'assets/B2.png',from:[0.5,0.6,1.0],to:[0.55,0.62,1.08]},
- items:[{src:'sprites/pearce_desk.png',h:620,x:330,y:1720,z:100,sy:[[2.6,1],[2.7,1.06,'out'],[3.0,1]]},
-  {src:'sprites/farmers_plead.png',h:600,x:[[0,1400],[0.8,800,'out']],y:1880,z:200,rot:bob(1.5,0.8)}],
+ items:[{src:'sprites/pearce_desk.png',h:620,x:760,y:1720,z:100,sy:[[2.6,1],[2.7,1.06,'out'],[3.0,1]]},
+  {src:'sprites/farmers_plead.png',h:600,x:[[0,-320],[0.8,250,'out']],y:1880,z:200,rot:bob(1.5,0.8)}],
  narr:{y:270,lines:['The farmers, many of them','ex-soldiers, asked the','Minister for Defence for help.'],at:[0.3,0.7,1.1]},
- bubbles:[{t:'Send machine guns!',at:2.5,x:470,y:1080,tail:[760,1290]}]});
+ bubbles:[{t:'Send machine guns!',at:2.5,x:60,y:1080,tail:[260,1290]}]});
 // 04 병력
 sc(5,{bg:{src:'assets/B3.png',from:[0.5,0.62,1.1],to:[0.5,0.64,1.16]},
  items:[{src:'sprites/mer_salute.png',h:700,x:300,y:1840,z:300,sy:[[0.6,1],[0.7,1.04],[0.9,1]]},
@@ -112,7 +112,7 @@ sc(4.5,{bg:{src:'assets/B4.png',from:[0.5,0.62,1.18],to:[0.5,0.62,1.22]},shake:{
  narr:{y:300,lines:['Then the gun jammed.'],at:[1.7],pop:[1]},
  sfx:[{t:'RAT-TAT!',at:0.6,x:60,y:1460,rot:-5,size:110,out:1.6},{t:'CLUNK!',at:1.7,x:560,y:1280,rot:7}]});
 // 08 트럭
-sc(5.5,{tile:{src:'assets/B5.png',speed:900},
+sc(5.5,{tile:{src:'assets/B5.png',speed:-900},
  items:[{frames:['sprites/truck1.png','sprites/truck2.png'],fps:4,h:560,x:[[0,1500],[1.0,600,'out'],[5.5,560]],y:t=>1640-Math.abs(Math.sin(t*7))*40,z:1000,rot:t=>Math.sin(t*9)*4},
   ...[0,1,2,3].map(i=>({frames:EMU_RUN,fps:12,h:320+i*15,z:1600+i,x:t=>110+i*95-Math.max(0,t-1.8)*360,y:t=>1600+i*12+bob(6,0.2,i*.3)(t)}))],
  narr:{y:270,lines:['So they mounted a gun','on a truck.','The truck couldn’t keep up,','and the ride was','too rough to aim.'],at:[0.3,0.6,1.9,3.2,3.5]},
@@ -187,7 +187,7 @@ window.setTime=function(T){
   const f=s.bg.from,to=s.bg.to; const cx=f[0]+(to[0]-f[0])*e, cy=f[1]+(to[1]-f[1])*e, z=f[2]+(to[2]-f[2])*e;
   const base=Math.max(W/nw,H/nh)*z; const w=nw*base,h=nh*base; let x=W/2-cx*w, y=H/2-cy*h; x=clamp(x,W-w,0); y=clamp(y,H-h,0);
   im.style.transform=`translate(${x}px,${y}px) scale(${base})`;}
- if(s.tileEl){s.tileEl.style.transform=`translateX(${-(lt*s.tile.speed)%2880}px)`;}
+ if(s.tileEl){{const v=lt*s.tile.speed; s.tileEl.style.transform=`translateX(${v>=0?-(v%2880):(-v%2880)-2880}px)`;}}
  s.items.forEach(it=>{const e=it.el; const src=frameOf(it,lt); if(e.getAttribute('src')!==src) e.setAttribute('src',src);
   const h=val(it.h,lt); const nw=e.naturalWidth||100, nh=e.naturalHeight||100; const w=nw*h/nh;
   const x=val(it.x,lt), y=val(it.y,lt)+(it.yy?val(it.yy,lt):0); const rot=it.rot?val(it.rot,lt):0; const scl=it.sc?val(it.sc,lt):1; const syy=it.sy?val(it.sy,lt):1;
