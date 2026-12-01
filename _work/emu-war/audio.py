@@ -43,10 +43,19 @@ def march(a,bz,vol=1.0,mel_on=True):
 def drone(a,bz,f=mt(41),g=0.05):
     L=int((bz-a)*SR); t=np.arange(L)/SR; x=np.sin(2*np.pi*f*t)+0.4*np.sin(2*np.pi*f*1.5*t)
     e=np.minimum(1,t/0.5)*np.minimum(1,(L/SR-t)/0.3); add(bgm,a,g*x*e)
-# 구간: 1~5 행진, 6 긴장, 7 짧은 정적, 8 행진, 9 행진+팡파르, 10 슬픈 트롬본(잔잔), 11~12 행진
-march(0.0,T0[5])
-drone(T0[5],T0[6],g=0.06)
-for k in np.arange(T0[5]+0.5,T0[6]+0.6,0.8): add(bgm,k,kick(0.35))
+# 구간(v1.6): 1~5 행진 → 5장면 에뮤가 흩어지는 순간 뚝 끊김, 6 웅장한 긴장(점점 커짐) → 7장면 CLUNK에서 완전 정지(정적+귀뚜라미),
+# 8 행진, 9 행진+팡파르, 10 슬픈 트롬본(잔잔), 11~12 행진
+CUT5=T0[4]+3.0; CUT7=T0[6]+1.7
+march(0.0,CUT5)
+bgm[int(CUT5*SR):int(T0[5]*SR)]=0  # 뚝 끊기
+def swell(a,bz,g=0.05):
+    L=int((bz-a)*SR); t=np.arange(L)/SR; x=np.zeros(L)
+    for m in (41,48,53,57,60): f=mt(m); x+=sum(np.sin(2*np.pi*k*f*t+0.3*np.sin(2*np.pi*5*t))/k for k in range(1,5))
+    e=np.minimum(1,t/0.4)*(0.35+0.65*(t/(L/SR))**1.5)*np.minimum(1,(L/SR-t)/0.02); add(bgm,a,g*x*e/5)
+swell(T0[5],CUT7,g=0.11)
+for k in np.arange(T0[5]+0.5,CUT7,0.8): add(bgm,k,kick(0.35+0.25*(k-T0[5])/(CUT7-T0[5])))
+for k in np.arange(T0[6]-0.4,CUT7-0.05,0.2): add(bgm,k,snare(0.18))
+bgm[int(CUT7*SR):int(T0[7]*SR)]=0  # CLUNK에서 완전 정지
 march(T0[7],T0[9],vol=0.9)
 drone(T0[9],T0[10],f=mt(53),g=0.035); drone(T0[9],T0[10],f=mt(57),g=0.025)
 march(T0[10],TOTAL-0.6,vol=0.9)
@@ -71,21 +80,30 @@ def sadtrombone(at):
 def fanfare(at):
     for i,(m,d) in enumerate([(65,0.15),(65,0.15),(65,0.15),(69,0.6),(72,1.0)]):
         add(out,at+[0,0.16,0.32,0.5,1.1][i],tone(mt(m),d,'saw',0.01,0.4),0.1); add(out,at+[0,0.16,0.32,0.5,1.1][i],tone(mt(m-12),d,'tuba',0.01,0.4),0.08)
+def scratch(at,g=0.25):
+    L=int(0.28*SR); t=np.arange(L)/SR; f=900*np.exp(-t*9)+120; add(out,at,g*np.sign(np.sin(2*np.pi*np.cumsum(f)/SR))*np.exp(-t*7)*0.6); add(out,at,noise(0.28,600,5000)*np.exp(-t*10),g*0.5)
+def cricket(a,dur,g=0.05):
+    for k in np.arange(0,dur,0.45):
+        for j in range(3): add(out,a+k+j*0.05,tone(4300,0.035,'sine',0.002,0.01),g)
+def bell(at,g=0.18):
+    for m,gg in ((84,1),(91,0.5),(96,0.3)): add(out,at,tone(mt(m),1.2,'sine',0.002,0.5),g*gg)
 def engine(a,dur):
     for k in np.arange(0,dur,0.09): add(out,a+k,tone(70,0.07,'saw',0.002,0.02),0.08)
 # 장면별
 for s in T0[1:]: whoosh(s,0.07)
 patter(0.0,4.3); rattat(1.35,0.25,0.25); crash(1.6); boing(1.9,0.2); boing(T0[0]+2.8,0.18)
 patter(T0[1]+1.6,3.6); crash(T0[1]+3.9)
-pop(T0[2]+2.5)
-for k in (1.8,2.6): stamp(T0[3]+k)
-rattat(T0[4]+2.6,1.0); patter(T0[4]+3.0,2.8,rate=14); pop(T0[4]+4.4)
+pop(T0[2]+2.3); boing(T0[2]+2.9,0.22)
+for k in (0.3,1.1,1.8): stamp(T0[3]+k)
+fanfare(T0[3]+1.85)
+rattat(T0[4]+2.6,0.4); scratch(CUT5); patter(T0[4]+3.0,2.8,rate=14); pop(T0[4]+4.4)
 patter(T0[5],5.4,rate=6,g=0.06)
-pop(T0[6]); rattat(T0[6]+0.6,1.0); clunk(T0[6]+1.7); patter(T0[6],4.4,rate=6,g=0.06)
+pop(T0[6]); rattat(T0[6]+0.6,1.0); clunk(CUT7); patter(T0[6],1.7,rate=6,g=0.06); cricket(CUT7+0.5,2.2)
 engine(T0[7],5.5); boing(T0[7]+2.8); boing(T0[7]+4.0,0.25); patter(T0[7]+1.8,3.7,rate=12,g=0.08)
 fanfare(T0[8]+3.6)
 sadtrombone(T0[9]+0.4)
-boing(T0[11]+0.75,0.15)
+boing(T0[11]+0.75,0.15); stamp(T0[11]+0.9); bell(T0[11]+1.5)
+for k in (3.6,3.75,3.9): pop(T0[10]+k)
 # 믹스
 mix=0.85*bgm+out
 fade=np.ones(n); fl=int(0.8*SR); fade[-fl:]=np.linspace(1,0,fl); mix*=fade

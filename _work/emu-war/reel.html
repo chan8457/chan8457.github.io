@@ -28,6 +28,16 @@ html,body{margin:0;background:#000}
  -webkit-text-stroke:10px var(--ink);paint-order:stroke fill;text-shadow:10px 10px 0 var(--ink);transform-origin:50% 50%;white-space:nowrap}
 .title{position:absolute;left:60px;width:900px;white-space:nowrap;text-align:left;color:var(--ink);font-family:DMS;
  -webkit-text-stroke:14px var(--paper);paint-order:stroke fill;text-shadow:6px 6px 0 rgba(43,29,18,.25)}
+.title b{color:var(--red);font-weight:normal}
+.board{position:absolute;left:90px;width:900px;box-sizing:border-box;background:var(--ink);border:6px solid var(--ink);outline:4px solid var(--paper);outline-offset:-16px;
+ box-shadow:12px 12px 0 rgba(43,29,18,.5);padding:34px 56px 30px;color:var(--cream);text-align:center}
+.board>div{will-change:transform,opacity}
+.board .bk{font-family:ELITE;font-size:38px;letter-spacing:3px;opacity:.9}
+.board .fs{font-family:DMS;font-size:84px;line-height:1.1;margin:6px 0 18px;letter-spacing:2px}
+.board .row{display:flex;justify-content:space-between;align-items:baseline;font-family:ELITE;font-size:56px;border-top:3px dashed rgba(255,244,220,.4);padding:12px 0 6px}
+.board .row .n{font-family:BANG;font-size:110px;line-height:1}
+.board .row .r{color:#ff5a4a}
+.board .cm{font-family:ELITE;font-size:28px;letter-spacing:2px;opacity:.75;text-align:right;margin-top:6px}
 .quote{position:absolute;left:70px;width:880px;color:var(--ink);font-family:DMS;font-size:66px;line-height:1.14}
 .handle{position:absolute;left:0;width:930px;text-align:center;font-family:ELITE;font-size:50px;color:var(--cream);background:var(--ink);padding:14px 0 10px}
 .flash{position:absolute;inset:0;background:#fff8e6;opacity:0;pointer-events:none}
@@ -51,6 +61,9 @@ const IMG={}; // 자연 크기
 const S=[];
 function sc(dur,def){S.push(Object.assign({dur},def));}
 const EMU_RUN=['sprites/emu_run1.png','sprites/emu_run2.png','sprites/emu_run3.png','sprites/emu_run4.png'];
+// 태연한 에뮤(반복 캐릭터): 아래에서 쑥 올라와 가만히 서 있음
+const SMUG=({h,x,y,at,flip=0,z=2500})=>({src:'sprites/emu_smug.png',h,x,z,flip,
+ y:t=>y+(t<at?h+60:Math.max(0,1-(t-at)/0.3)**3*(h+60)), sy:t=>1+0.015*Math.sin(t*2.5)});
 function flock(n,{y0,y1,h0,h1,t0,spread,speed,dir=-1,x0},seed){ // dir -1: 왼쪽으로
  const out=[]; for(let i=0;i<n;i++){ const r=R(),r2=R(),r3=R(); const depth=r; const y=y0+(y1-y0)*depth; const h=h0+(h1-h0)*depth;
   const st=t0+r2*spread; const sp=speed*(0.8+0.4*depth); const sx=x0!==undefined?x0+r3*300:(dir<0?W+80+r3*200:-300-r3*200);
@@ -61,39 +74,44 @@ function flock(n,{y0,y1,h0,h1,t0,spread,speed,dir=-1,x0},seed){ // dir -1: 왼�
 // 01 훅
 sc(4.5,{bg:{src:'assets/B3.png',from:[0.5,0.55,1.05],to:[0.5,0.6,1.15]},shake:{at:1.6,amp:14,dur:.4},
  items:[...flock(14,{y0:1250,y1:1700,h0:320,h1:560,t0:0,spread:1.0,speed:560},1),
-  {src:'sprites/gun_aim.png',h:260,x:[[0,-600],[0.5,-30,'out']],y:1700,z:2000}],
+  {src:'sprites/gun_aim.png',h:260,x:[[0,-600],[0.5,-30,'out']],y:1700,z:2000},
+  SMUG({h:520,x:900,y:1900,at:2.2})],
  titles:[{t:'Western Australia, 1932',kick:1,at:0,y:300},
   {t:'Australia sent the army',size:84,at:0,y:380},{t:'after emus.',size:84,at:0,y:470},
-  {t:'The emus won.',size:140,at:1.6,y:600,red:1,pop:1},
-  {t:'(The “army” was three men.)',size:64,at:2.8,y:800}]});
+  {t:'The emus won.',size:140,at:1.6,y:600,red:1,pop:1}]});
 // 02 농지 + 에뮤 2만
 sc(5.5,{bg:{src:'assets/B1.png',from:[0.5,0.6,1.0],to:[0.5,0.62,1.1]},shake:{at:3.9,amp:18,dur:.5},
  items:[{src:'sprites/fence_ok.png',h:330,x:540,y:1500,z:1400,op:[[3.85,1],[3.9,0]]},
   {src:'sprites/fence_broken.png',h:300,x:540,y:1510,z:1400,op:[[3.85,0],[3.9,1]]},
   ...flock(22,{y0:1250,y1:1700,h0:180,h1:400,t0:1.6,spread:2.4,speed:600},2),
   {src:'sprites/farmer_angry.png',h:520,x:[[0,1350],[0.6,860,'out']],y:1900,z:3000,rot:t=>t>3.9?Math.sin(t*18)*5:0}],
- narr:{y:270,lines:['After WWI, veterans','farmed this land.','Then a drought brought','up to <b>20,000</b> emus.','They damaged the wheat.'],at:[0.2,0.5,1.4,1.8,3.2]},
+ narr:{y:270,lines:['About <b>20,000</b> emus','invaded the wheat farms,','destroying crops','and fences.'],at:[0.2,0.5,3.0,3.3]},
  sfx:[{t:'CRASH!',at:3.9,x:420,y:1180,rot:-8}]});
 // 03 장관실
 sc(5,{bg:{src:'assets/B2.png',from:[0.5,0.6,1.0],to:[0.55,0.62,1.08]},
  items:[{src:'sprites/pearce_desk.png',h:620,x:760,y:1720,z:100,sy:[[2.6,1],[2.7,1.06,'out'],[3.0,1]]},
   {src:'sprites/farmers_plead.png',h:600,x:[[0,-320],[0.8,250,'out']],y:1880,z:200,rot:bob(1.5,0.8)}],
- narr:{y:270,lines:['The farmers, many of them','ex-soldiers, asked the','Minister for Defence for help.'],at:[0.3,0.7,1.1]},
- bubbles:[{t:'Send machine guns!',at:2.5,x:60,y:1080,tail:[260,1290]}]});
-// 04 병력
+ narr:{y:270,lines:['The farmers, many of them','war veterans, had','an unusual request.'],at:[0.3,0.7,1.1]},
+ bubbles:[{t:'Send machine guns!',at:2.3,x:60,y:1080,tail:[260,1290]}],
+ titles:[{t:'Sir George Pearce, Defence Minister',kick:1,ks:36,at:1.6,y:560}],
+ sfx:[{t:'?!',at:2.9,x:800,y:1000,rot:10,size:150}]});
+// 04 병력 공개
 sc(5,{bg:{src:'assets/B3.png',from:[0.5,0.62,1.1],to:[0.5,0.64,1.16]},
- items:[{src:'sprites/mer_salute.png',h:700,x:300,y:1840,z:300,sy:[[0.6,1],[0.7,1.04],[0.9,1]]},
-  {src:'sprites/gun_aim.png',h:250,x:[[0,1500],[1.6,700,'out']],y:1820,z:400}],
- narr:{y:270,lines:['Major Meredith led','a three-man team.','<b>2</b> Lewis machine guns','<b>10,000</b> rounds'],at:[0.3,0.6,1.8,2.6],pop:[0,0,1,1]}});
+ items:[{src:'sprites/mer_salute.png',h:700,x:300,y:1840,z:300,sy:[[1.8,1],[1.9,1.04],[2.1,1]]},
+  {src:'sprites/gun_aim.png',h:250,x:[[1.6,1500],[2.2,700,'out']],y:1820,z:400}],
+ titles:[{t:'<b>~20,000</b> EMUS',size:130,at:0.3,y:290,pop:1},{t:'VS.',size:90,at:1.1,y:450,pop:1},
+  {t:'<b>3</b> SOLDIERS',size:150,at:1.8,y:560,red:1,pop:1},
+  {t:'Major Meredith + 2 gunners · 2 Lewis guns',kick:1,ks:38,at:3.0,y:780}]});
 // 05 첫날
 sc(6,{bg:{src:'assets/B3.png',from:[0.5,0.6,1.05],to:[0.5,0.58,1.12]},shake:{at:2.6,amp:10,dur:1.0},
  items:[...[0,1,2,3,4,5,6,7,8,9].map(i=>{const r=R(),r2=R();const bx=260+r*560,by=1220+r2*160;const ang=(i%2?1:-1)*(0.4+r*0.9);
    return {frames:EMU_RUN,fps:11,h:230+r2*80,z:Math.round(by),flip:(i%3?1:-1)*Math.cos(ang)>0,
     x:t=>bx+(t<3.0?0:Math.cos(ang)*(t-3.0)*(420+r*200)*(i%3?1:-1)), y:t=>by+(t<3.0?bob(3,0.2,r)(t):Math.sin(ang)*(t-3.0)*60)} }),
   ...[0,1,2].map(i=>({src:`sprites/fx_puff${i+1}.png`,h:180,x:420+i*110,y:1450,z:1300,op:[[2.6+i*.25,0],[2.65+i*.25,1],[3.1+i*.25,0]],sc:[[2.6+i*.25,.6],[3.1+i*.25,1.2]]})),
-  {src:'sprites/gun_aim.png',h:300,x:560,y:1830,z:2000,rot:t=>(t>2.6&&t<3.6)?Math.sin(t*90)*1.2:0}],
+  {src:'sprites/gun_aim.png',h:300,x:560,y:1830,z:2000,rot:t=>(t>2.6&&t<3.6)?Math.sin(t*90)*1.2:0},
+  SMUG({h:360,x:880,y:1640,at:0.6,z:1700})],
  titles:[{t:'Nov. 2, 1932',kick:1,at:0,y:270}],
- narr:{y:350,lines:['At first, the emus','were out of range.','When farmers tried to','herd them closer,','they scattered in small groups.'],at:[0.3,0.6,1.5,1.8,3.0]},
+ narr:{y:350,lines:['First attempt:','the emus scattered.'],at:[0.3,3.0]},
  sfx:[{t:'RAT-TAT-TAT!',at:2.6,x:160,y:1560,rot:-6,size:120,out:4.2}],
  bubbles:[{t:'They’re splitting up?!',at:4.4,x:260,y:1400,tail:[560,1650]}]});
 // 06 저수지 매복
@@ -101,26 +119,30 @@ sc(5.5,{bg:{src:'assets/B4.png',from:[0.5,0.55,1.05],to:[0.5,0.62,1.18]},
  items:[...flock(18,{y0:1000,y1:1080,h0:70,h1:110,t0:0,spread:0.1,speed:55,dir:1,x0:-120},3).map((e,i)=>Object.assign(e,{x:(t=>(-120+(i%6)*90+Math.floor(i/6)*45)+t*45), fps:6})),
   {src:'sprites/gun_aim.png',h:300,x:640,y:1820,z:2000,rot:bob(0.6,1.5)}],
  titles:[{t:'Nov. 4',kick:1,at:0,y:270}],
- narr:{y:350,lines:['They waited in ambush','by a dam.','About <b>1,000</b> emus','came into view.'],at:[0.3,0.6,1.8,2.1]}});
+ narr:{y:350,lines:['Ambush at a dam.','About <b>1,000</b> emus','came into view.'],at:[0.3,1.8,2.1]}});
 // 07 총 걸림
 sc(4.5,{bg:{src:'assets/B4.png',from:[0.5,0.62,1.18],to:[0.5,0.62,1.22]},shake:{at:0.6,amp:12,dur:0.9},
  items:[...flock(18,{y0:1000,y1:1080,h0:70,h1:110,t0:0,spread:0.1,speed:55,dir:1,x0:-120},3).map((e,i)=>Object.assign(e,{x:(t=>(-120+(i%6)*90+Math.floor(i/6)*45)+(t+5.5)*45), fps:6})),
   {src:'sprites/gun_aim.png',h:300,x:620,y:1820,z:2000,op:[[1.65,1],[1.7,0]],rot:t=>t>0.6&&t<1.6?Math.sin(t*80):0},
-  {src:'sprites/gun_jam.png',h:420,x:600,y:1840,z:2000,op:[[1.65,0],[1.7,1]]},
-  {src:'sprites/fx_steam.png',h:300,x:560,y:1560,z:2100,op:[[1.8,0],[1.9,.95],[4.3,0]],sc:[[1.8,.5],[3,1.2]],yy:[[1.8,0],[4.3,-120]]}],
+  {src:'sprites/gun_jam.png',h:420,x:[[2.2,600],[2.6,740,'out']],y:1840,z:2000,op:[[1.65,0],[1.7,1]]},
+  {src:'sprites/fx_steam.png',h:300,x:[[2.2,560],[2.6,700,'out']],y:1560,z:2100,op:[[1.8,0],[1.9,.95],[4.3,0]],sc:[[1.8,.5],[3,1.2]],yy:[[1.8,0],[4.3,-120]]},
+  // 정적 속 눈싸움: 가까운 에뮤 한 마리가 병사들을 빤히 봄
+  {src:'sprites/emu_curious.png',h:820,x:230,y:[[2.2,2800],[2.6,1960,'out']],z:2200,rot:[[3.3,0],[3.5,-6],[4.5,-6]]}],
  bubbles:[{t:'Fire!',at:0.0,out:0.9,x:120,y:1350,tail:[380,1620],big:1}],
  narr:{y:300,lines:['Then the gun jammed.'],at:[1.7],pop:[1]},
- sfx:[{t:'RAT-TAT!',at:0.6,x:60,y:1460,rot:-5,size:110,out:1.6},{t:'CLUNK!',at:1.7,x:560,y:1280,rot:7}]});
+ sfx:[{t:'RAT-TAT!',at:0.6,x:60,y:1460,rot:-5,size:110,out:1.6},{t:'CLUNK!',at:1.7,x:560,y:1280,rot:7,out:2.3},{t:'. . .',at:3.0,x:560,y:1260,size:130}]});
 // 08 트럭
 sc(5.5,{tile:{src:'assets/B5.png',speed:-900},
  items:[{frames:['sprites/truck1.png','sprites/truck2.png'],fps:4,h:560,x:[[0,1500],[1.0,600,'out'],[5.5,560]],y:t=>1640-Math.abs(Math.sin(t*7))*40,z:1000,rot:t=>Math.sin(t*9)*4},
-  ...[0,1,2,3].map(i=>({frames:EMU_RUN,fps:12,h:320+i*15,z:1600+i,x:t=>110+i*95-Math.max(0,t-1.8)*360,y:t=>1600+i*12+bob(6,0.2,i*.3)(t)}))],
- narr:{y:270,lines:['So they mounted a gun','on a truck.','The truck couldn’t keep up,','and the ride was','too rough to aim.'],at:[0.3,0.6,1.9,3.2,3.5]},
+  ...[0,1,2,3].map(i=>({frames:EMU_RUN,fps:12,h:320+i*15,z:1600+i,x:t=>110+i*95-Math.max(0,t-1.8)*360,y:t=>1600+i*12+bob(6,0.2,i*.3)(t)})),
+  // 길가에 서서 구경하는 태연한 에뮤(배경과 같이 흘러감)
+  {src:'sprites/emu_smug.png',h:420,x:t=>-250+Math.max(0,t-3.3)*700,y:1960,z:3000}],
+ narr:{y:270,lines:['Next, they tried a truck.','The emus outran it.','And it was too bumpy','to aim.'],at:[0.3,1.9,3.3,3.5]},
  sfx:[{t:'BOING!',at:2.8,x:520,y:1150,rot:8,size:120,out:3.6},{t:'BUMP!',at:4.0,x:600,y:1100,rot:-8,size:110,out:4.9}]});
 // 09 의회 메달 문답
 sc(5.5,{bg:{src:'assets/B7.png',from:[0.5,0.55,1.05],to:[0.5,0.58,1.12]},
  items:[{src:'sprites/emu_medal.png',h:820,x:560,y:[[0,2700],[3.2,2700],[3.7,1900,'back']],z:1000,sy:t=>1+0.02*Math.sin(t*3)}],
- titles:[{t:'Nov. 8, Parliament',kick:1,at:0,y:250}],
+ titles:[{t:'In Parliament',kick:1,at:0,y:250}],
  narr:{y:330,lines:['An MP asked if the soldiers','would get medals.','Another replied:'],at:[0.3,0.7,1.8]},
  quote:{y:640,at:2.4,lines:['“The emus have won','every round so far.”'],step:0.3},
  sfx:[{t:'TA-DA!',at:3.6,x:620,y:1060,rot:8,size:110,out:5.3}]});
@@ -135,13 +157,13 @@ sc(5.5,{bg:{src:'assets/B1.png',from:[0.5,0.6,1.08],to:[0.5,0.6,1.0]},
   {src:'sprites/gun_walk.png',h:440,x:[[1.8,1400],[3.2,820,'out']],y:1760,z:1500,flip:1},
   ...Array.from({length:10},(_,i)=>{const x=90+(i%5)*200+(i>4?100:0),y=1380+(i>4?120:0);const sp=['sprites/emu_curious.png','sprites/emu_smug.png','sprites/emu_peck.png'][i%3];
    return {src:sp,h:i>4?260:200,x,z:Math.round(y),flip:i%2,y:t=>y+(t<3.6+i*.06?500:Math.max(0,1-(t-3.6-i*.06)*5)*300)}})],
- narr:{y:270,lines:['But the farmers','wanted them back.'],at:[0.3,0.6]},
- titles:[{t:'Nov. 13: back in the field.',kick:1,at:1.8,y:540,ks:50},{t:'Dec. 10: the operation ended.',kick:1,at:3.4,y:640,ks:50}]});
-// 12 엔딩
+ narr:{y:270,lines:['Meredith’s team returned Nov. 13.','The operation ended Dec. 10.','Some emus were shot,','but the emu problem remained.'],at:[0.3,1.4,2.8,3.3]}});
+// 12 엔딩: 코미디 스코어보드
 sc(5,{bg:{src:'assets/B6.png',from:[0.5,0.6,1.1],to:[0.5,0.58,1.04]},fadeEnd:0.5,
- items:[{src:'sprites/emu_medal.png',h:880,x:540,y:[[0,2300],[0.8,1840,'back']],z:1000,sy:t=>1+0.02*Math.sin(t*3)}],
- narr:{y:260,lines:['Today, Australia has','hundreds of thousands','of wild emus.'],at:[0.4,0.8,1.2]},
- handle:{at:2.4,y:640}});
+ items:[{src:'sprites/emu_medal.png',h:820,x:540,y:[[0,2300],[0.8,1900,'back']],z:1000,sy:t=>1+0.02*Math.sin(t*3)}],
+ board:{y:200,at:[0.2,0.5,0.9,1.5]},
+ titles:[{t:'History is stranger than fiction.',size:56,at:2.4,y:820}],
+ handle:{at:3.0,y:930}});
 
 // ---------- 빌드 ----------
 const cam=document.getElementById('cam');
@@ -160,6 +182,10 @@ S.forEach((s,si)=>{
  if(s.quote){const q=el('div','narr'); q.style.top=s.quote.y+'px'; q.style.fontSize='62px'; s.txt.push({e:q,at:s.quote.at-0.05,box:1}); s.quote.lines.forEach((l,i)=>{const ln=el('span','ln',l); q.appendChild(ln); s.txt.push({e:ln,at:s.quote.at+i*s.quote.step});}); layer.appendChild(q);}
  (s.bubbles||[]).forEach(o=>{const b=el('div','bub',o.t); b.style.left=o.x+'px'; b.style.top=o.y+'px'; if(o.big)b.style.fontSize='96px'; layer.appendChild(b); s.txt.push({e:b,at:o.at,out:o.out,pop:1,bub:o});});
  (s.sfx||[]).forEach(o=>{const b=el('div','sfx',o.t); b.style.left=o.x+'px'; b.style.top=o.y+'px'; if(o.size)b.style.fontSize=o.size+'px'; layer.appendChild(b); s.txt.push({e:b,at:o.at,out:o.out,sfx:o});});
+ if(s.board){const b=el('div','board'); b.style.top=s.board.y+'px';
+  const parts=[el('div','bk','THE GREAT EMU WAR · 1932'),el('div','fs','FINAL SCORE'),
+   el('div','row','<span>AUSTRALIAN ARMY</span><span class="n">0</span>'),el('div','row','<span>EMUS</span><span class="n r">1</span>'),el('div','cm','* comedy scoreboard')];
+  s.txt.push({e:b,at:s.board.at[0]-0.05,box:1}); parts.forEach((p,i)=>{b.appendChild(p); s.txt.push({e:p,at:i<4?s.board.at[i]:s.board.at[3]+0.4,pop:i===3?1:0});}); layer.appendChild(b);}
  if(s.handle){const h=el('div','handle','Like &amp; follow @hearsaycomics'); h.style.top=s.handle.y+'px'; h.style.left='75px'; layer.appendChild(h); s.txt.push({e:h,at:s.handle.at});}
 });
 // 말풍선 꼬리(위치 계산은 첫 렌더 후)
