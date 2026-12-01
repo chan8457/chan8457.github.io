@@ -26,10 +26,10 @@ html,body{margin:0;background:#000}
 .bub svg{position:absolute;overflow:visible}
 .sfx{position:absolute;font-family:BANG;font-size:150px;color:var(--cream);letter-spacing:4px;
  -webkit-text-stroke:10px var(--ink);paint-order:stroke fill;text-shadow:10px 10px 0 var(--ink);transform-origin:50% 50%;white-space:nowrap}
-.title{position:absolute;left:60px;width:900px;white-space:nowrap;text-align:left;color:var(--cream);font-family:DMS;
- text-shadow:0 0 18px rgba(0,0,0,.6),4px 4px 0 var(--ink);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.title{position:absolute;left:60px;width:900px;white-space:nowrap;text-align:left;color:var(--ink);font-family:DMS;
+ -webkit-text-stroke:14px var(--paper);paint-order:stroke fill;text-shadow:6px 6px 0 rgba(43,29,18,.25)}
 .quote{position:absolute;left:70px;width:880px;color:var(--ink);font-family:DMS;font-size:66px;line-height:1.14}
-.handle{position:absolute;left:0;width:930px;text-align:center;font-family:ELITE;font-size:44px;color:var(--cream);text-shadow:3px 3px 0 var(--ink)}
+.handle{position:absolute;left:0;width:930px;text-align:center;font-family:ELITE;font-size:50px;color:var(--cream);background:var(--ink);padding:14px 0 10px}
 .flash{position:absolute;inset:0;background:#fff8e6;opacity:0;pointer-events:none}
 .fade{position:absolute;inset:0;background:#120a04;opacity:0;pointer-events:none}
 </style></head>
@@ -60,12 +60,12 @@ function flock(n,{y0,y1,h0,h1,t0,spread,speed,dir=-1,x0},seed){ // dir -1: 왼�
 
 // 01 훅
 sc(4.5,{bg:{src:'assets/B3.png',from:[0.5,0.55,1.05],to:[0.5,0.6,1.15]},shake:{at:1.6,amp:14,dur:.4},
- items:[...flock(16,{y0:1180,y1:1560,h0:220,h1:420,t0:0,spread:1.2,speed:520},1),
+ items:[...flock(14,{y0:1250,y1:1700,h0:320,h1:560,t0:0,spread:1.0,speed:560},1),
   {src:'sprites/gun_aim.png',h:260,x:[[0,-600],[0.5,-30,'out']],y:1700,z:2000}],
  titles:[{t:'Western Australia, 1932',kick:1,at:0,y:300},
   {t:'Australia sent the army',size:84,at:0,y:380},{t:'after emus.',size:84,at:0,y:470},
   {t:'The emus won.',size:140,at:1.6,y:600,red:1,pop:1},
-  {t:'(The “army” was three men.)',size:58,at:2.8,y:790}]});
+  {t:'(The “army” was three men.)',size:64,at:2.8,y:800}]});
 // 02 농지 + 에뮤 2만
 sc(5.5,{bg:{src:'assets/B1.png',from:[0.5,0.6,1.0],to:[0.5,0.62,1.1]},shake:{at:3.9,amp:18,dur:.5},
  items:[{src:'sprites/fence_ok.png',h:330,x:540,y:1500,z:1400,op:[[3.85,1],[3.9,0]]},
@@ -87,8 +87,8 @@ sc(5,{bg:{src:'assets/B3.png',from:[0.5,0.62,1.1],to:[0.5,0.64,1.16]},
  narr:{y:270,lines:['Major Meredith led','a three-man team.','<b>2</b> Lewis machine guns','<b>10,000</b> rounds'],at:[0.3,0.6,1.8,2.6],pop:[0,0,1,1]}});
 // 05 첫날
 sc(6,{bg:{src:'assets/B3.png',from:[0.5,0.6,1.05],to:[0.5,0.58,1.12]},shake:{at:2.6,amp:10,dur:1.0},
- items:[...[0,1,2,3,4,5,6,7,8,9].map(i=>{const r=R(),r2=R();const bx=300+r*500,by=1100+r2*120;const ang=(i%2?1:-1)*(0.4+r*0.9);
-   return {frames:EMU_RUN,fps:11,h:150+r2*50,z:Math.round(by),flip:(i%3?1:-1)*Math.cos(ang)>0,
+ items:[...[0,1,2,3,4,5,6,7,8,9].map(i=>{const r=R(),r2=R();const bx=260+r*560,by=1220+r2*160;const ang=(i%2?1:-1)*(0.4+r*0.9);
+   return {frames:EMU_RUN,fps:11,h:230+r2*80,z:Math.round(by),flip:(i%3?1:-1)*Math.cos(ang)>0,
     x:t=>bx+(t<3.0?0:Math.cos(ang)*(t-3.0)*(420+r*200)*(i%3?1:-1)), y:t=>by+(t<3.0?bob(3,0.2,r)(t):Math.sin(ang)*(t-3.0)*60)} }),
   ...[0,1,2].map(i=>({src:`sprites/fx_puff${i+1}.png`,h:180,x:420+i*110,y:1450,z:1300,op:[[2.6+i*.25,0],[2.65+i*.25,1],[3.1+i*.25,0]],sc:[[2.6+i*.25,.6],[3.1+i*.25,1.2]]})),
   {src:'sprites/gun_aim.png',h:300,x:560,y:1830,z:2000,rot:t=>(t>2.6&&t<3.6)?Math.sin(t*90)*1.2:0}],
@@ -154,11 +154,11 @@ S.forEach((s,si)=>{
  const layer=el('div'); layer.style.cssText='position:absolute;inset:0;z-index:5000'; root.appendChild(layer); s.layer=layer;
  s.txt=[];
  (s.titles||[]).forEach(o=>{const e=el('div','title', o.kick?`<span class="kick">${o.t}</span>`:o.t); e.style.top=o.y+'px'; if(!o.kick){e.style.fontSize=(o.size||80)+'px'; e.style.lineHeight=1.05;} if(o.red){e.style.color='#ffe9b8';} layer.appendChild(e); s.txt.push({e,at:o.at,pop:o.pop,out:o.out});});
- if(s.narr){const b=el('div','narr'); b.style.top=s.narr.y+'px'; s.narr.lines.forEach((l,i)=>{const ln=el('span','ln',l); b.appendChild(ln); s.txt.push({e:ln,at:s.narr.at[i],pop:s.narr.pop&&s.narr.pop[i]});}); layer.appendChild(b); s.narrEl=b;}
- if(s.quote){const q=el('div','narr'); q.style.top=s.quote.y+'px'; q.style.fontSize='62px'; s.quote.lines.forEach((l,i)=>{const ln=el('span','ln',l); q.appendChild(ln); s.txt.push({e:ln,at:s.quote.at+i*s.quote.step});}); layer.appendChild(q);}
+ if(s.narr){const b=el('div','narr'); b.style.top=s.narr.y+'px'; s.txt.push({e:b,at:s.narr.at[0]-0.05,box:1}); s.narr.lines.forEach((l,i)=>{const ln=el('span','ln',l); b.appendChild(ln); s.txt.push({e:ln,at:s.narr.at[i],pop:s.narr.pop&&s.narr.pop[i]});}); layer.appendChild(b); s.narrEl=b;}
+ if(s.quote){const q=el('div','narr'); q.style.top=s.quote.y+'px'; q.style.fontSize='62px'; s.txt.push({e:q,at:s.quote.at-0.05,box:1}); s.quote.lines.forEach((l,i)=>{const ln=el('span','ln',l); q.appendChild(ln); s.txt.push({e:ln,at:s.quote.at+i*s.quote.step});}); layer.appendChild(q);}
  (s.bubbles||[]).forEach(o=>{const b=el('div','bub',o.t); b.style.left=o.x+'px'; b.style.top=o.y+'px'; if(o.big)b.style.fontSize='96px'; layer.appendChild(b); s.txt.push({e:b,at:o.at,out:o.out,pop:1,bub:o});});
  (s.sfx||[]).forEach(o=>{const b=el('div','sfx',o.t); b.style.left=o.x+'px'; b.style.top=o.y+'px'; if(o.size)b.style.fontSize=o.size+'px'; layer.appendChild(b); s.txt.push({e:b,at:o.at,out:o.out,sfx:o});});
- if(s.handle){const h=el('div','handle','Like & follow &nbsp;@hearsaycomics'); h.style.top=s.handle.y+'px'; h.style.left='75px'; layer.appendChild(h); s.txt.push({e:h,at:s.handle.at});}
+ if(s.handle){const h=el('div','handle','Like &amp; follow @hearsaycomics'); h.style.top=s.handle.y+'px'; h.style.left='75px'; layer.appendChild(h); s.txt.push({e:h,at:s.handle.at});}
 });
 // 말풍선 꼬리(위치 계산은 첫 렌더 후)
 function fit(s){ if(s.fitDone) return; s.fitDone=1;
@@ -192,7 +192,7 @@ window.setTime=function(T){
   e.style.width=w+'px'; e.style.height=h+'px';
   e.style.transform=`translate(${x-w/2}px,${y-h}px) rotate(${rot}deg) scale(${(it.flip?-1:1)*scl},${scl*syy})`;
   e.style.opacity=it.op!==undefined?val(it.op,lt):1;});
- s.txt.forEach(x=>{const d=lt-x.at; let o=clamp(d/0.3), ty=(1-ease.out(clamp(d/0.35)))*24, sc=1;
+ s.txt.forEach(x=>{const d=lt-x.at; let o=clamp(d/0.3), ty=x.box?0:(1-ease.out(clamp(d/0.35)))*24, sc=1;
   if(x.pop||x.sfx){sc=d<0?0:(d<0.25?ease.back(d/0.25):1); ty=0; o=d<0?0:1;}
   if(x.sfx&&d>=0) sc*= 1+0.04*Math.sin(d*20);
   if(x.out!==undefined&&lt>x.out) o=clamp(1-(lt-x.out)/0.2);
